@@ -1,0 +1,194 @@
+
+==============================================================================
+1. HAM VERI
+==============================================================================
+satir: 158,616  sutun: 85
+
+==============================================================================
+2. ETIKET NORMALIZASYONU
+==============================================================================
+ham uygulama etiketleri:
+  P2P                 48,520
+  Browsing            46,457
+  Audio-Streaming     19,830
+  Chat                11,629
+  File-Transfer       11,098
+  Video-Streaming      9,486
+  Email                6,145
+  VOIP                 3,566
+  AUDIO-STREAMING      1,520
+  Video-streaming        281
+  File-transfer           84
+
+normalize sonrasi (8 sinif):
+  P2P                 48,520
+  Browsing            46,457
+  Audio-Streaming     21,350
+  Chat                11,629
+  File-Transfer       11,182
+  Video-Streaming      9,767
+  Email                6,145
+  VOIP                 3,566
+
+==============================================================================
+3. KIMLIK / SIZINTI SUTUNLARININ ATILMASI
+==============================================================================
+atilan sutunlar ve gerekcesi:
+  - Flow ID      akisin 5-tuple kimligi; sinifla birebir korele
+  - Src IP       cihaz kimligi; model 'IP -> sinif' ezberler
+  - Dst IP       hedef kimligi; ayni sekilde ezber riski
+  - Timestamp    kayit zamani; zamansal sirali bolmede sizar
+  - Src Port     efemeral port; akis bazinda neredeyse benzersiz
+
+  (Dst Port = Dst Port ana deneyde DISARIDA; port numarasi uygulama icin dogrudan ipucu, ablation'da gosterilecek)
+
+==============================================================================
+4. KOPYA AKISLARIN ATILMASI
+==============================================================================
+Kopya tanimi: ayni olcum degerlerini tasiyan satir.
+Karsilastirmaya girmeyen sutunlar: Flow ID, Timestamp, Src IP, Dst IP.
+(Bunlar akisin kimligi/zamani; farkli olsalar da olcum ayni olabilir.)
+
+atilan kopya : 39,039
+kalan satir  : 119,577  (158,616 -> 119,577)
+
+Not: 119.577 sonucu literaturdeki bagimsiz bir calismayla
+(NTNU, 2026 - dort veri seti karsilastirmasi) birebir ortusuyor;
+yani temizlik kurali standart olanla ayni.
+
+==============================================================================
+5. EKSIK / SONSUZ DEGER
+==============================================================================
+sonsuz deger : 52  -> NaN'a cevrilecek
+eksik degerli sutun sayisi: 2
+  Flow Bytes/s                 50
+  Flow Packets/s               50
+en az bir eksik iceren satir: 50 -> atilacak
+kalan satir: 119,527
+
+==============================================================================
+6. SABIT SUTUNLARIN ATILMASI
+==============================================================================
+atilan sabit sutun sayisi: 15
+  - Bwd PSH Flags
+  - Fwd URG Flags
+  - Bwd URG Flags
+  - URG Flag Count
+  - CWE Flag Count
+  - ECE Flag Count
+  - Fwd Bytes/Bulk Avg
+  - Fwd Packet/Bulk Avg
+  - Fwd Bulk Rate Avg
+  - Bwd Bytes/Bulk Avg
+  - Subflow Bwd Packets
+  - Active Mean
+  - Active Std
+  - Active Max
+  - Active Min
+
+kalan ozellik sayisi: 62
+ozellikler:
+  Protocol                        Flow Duration                   Total Fwd Packet
+  Total Bwd packets               Total Length of Fwd Packet      Total Length of Bwd Packet
+  Fwd Packet Length Max           Fwd Packet Length Min           Fwd Packet Length Mean
+  Fwd Packet Length Std           Bwd Packet Length Max           Bwd Packet Length Min
+  Bwd Packet Length Mean          Bwd Packet Length Std           Flow Bytes/s
+  Flow Packets/s                  Flow IAT Mean                   Flow IAT Std
+  Flow IAT Max                    Flow IAT Min                    Fwd IAT Total
+  Fwd IAT Mean                    Fwd IAT Std                     Fwd IAT Max
+  Fwd IAT Min                     Bwd IAT Total                   Bwd IAT Mean
+  Bwd IAT Std                     Bwd IAT Max                     Bwd IAT Min
+  Fwd PSH Flags                   Fwd Header Length               Bwd Header Length
+  Fwd Packets/s                   Bwd Packets/s                   Packet Length Min
+  Packet Length Max               Packet Length Mean              Packet Length Std
+  Packet Length Variance          FIN Flag Count                  SYN Flag Count
+  RST Flag Count                  PSH Flag Count                  ACK Flag Count
+  Down/Up Ratio                   Average Packet Size             Fwd Segment Size Avg
+  Bwd Segment Size Avg            Bwd Packet/Bulk Avg             Bwd Bulk Rate Avg
+  Subflow Fwd Packets             Subflow Fwd Bytes               Subflow Bwd Bytes
+  FWD Init Win Bytes              Bwd Init Win Bytes              Fwd Act Data Pkts
+  Fwd Seg Size Min                Idle Mean                       Idle Std
+  Idle Max                        Idle Min
+
+==============================================================================
+7. HEDEF DEGISKENLER
+==============================================================================
+-- y_traffic (4 sinif) --
+  Non-Tor     71,602  (59.90 %)
+  NonVPN      23,831  (19.94 %)
+  VPN         22,915  (19.17 %)
+  Tor          1,179  ( 0.99 %)
+
+-- y_anon (ikili: 1 = Tor veya VPN) --
+  0 dogrudan (Non-Tor/NonVPN)     95,433  (79.84 %)
+  1 anonim (Tor/VPN)              24,094  (20.16 %)
+
+-- y_app (8 sinif) --
+  Browsing            32,713  (27.37 %)
+  P2P                 24,260  (20.30 %)
+  Audio-Streaming     20,330  (17.01 %)
+  Chat                11,620  ( 9.72 %)
+  File-Transfer       11,169  ( 9.34 %)
+  Video-Streaming      9,743  ( 8.15 %)
+  Email                6,127  ( 5.13 %)
+  VOIP                 3,565  ( 2.98 %)
+
+-- TLS alt kumesi (Dst Port in [443, 465, 563, 636, 853, 989, 990, 992, 993, 994, 995, 8443, 9001, 9030]) --
+  TLS akis    : 15,387  (12.87 %)
+  TLS olmayan : 104,140
+
+  TLS alt kumesinde uygulama dagilimi:
+    Browsing            5,653
+    Video-Streaming     3,939
+    Audio-Streaming     2,725
+    File-Transfer       1,083
+    Chat                  937
+    Email                 842
+    VOIP                  155
+    P2P                    53
+
+  TLS alt kumesinde trafik turu dagilimi:
+    Non-Tor     9,336
+    VPN         2,719
+    NonVPN      2,648
+    Tor           684
+
+==============================================================================
+8. GRUP BAZLI BOLME (Flow ID)
+==============================================================================
+benzersiz grup (Flow ID): 79,110
+satir / grup ortalamasi : 1.51
+
+train  satir= 85,375  (71.43 %)  grup= 56,520
+val    satir= 17,076  (14.29 %)  grup= 11,304
+test   satir= 17,076  (14.29 %)  grup= 11,286
+
+grup kesisimi kontrolu (0 olmali):
+  train & val  : 0
+  train & test : 0
+  val & test   : 0
+
+-- her bolmede sinif dagilimi (y_app, %) --
+  Browsing           train=27.37  val=27.37  test=27.37
+  P2P                train=20.30  val=20.30  test=20.30
+  Audio-Streaming    train=17.01  val=17.01  test=17.01
+  Chat               train= 9.72  val= 9.72  test= 9.72
+  File-Transfer      train= 9.34  val= 9.35  test= 9.35
+  Video-Streaming    train= 8.15  val= 8.15  test= 8.15
+  Email              train= 5.13  val= 5.12  test= 5.13
+  VOIP               train= 2.98  val= 2.98  test= 2.99
+
+-- her bolmede trafik turu dagilimi (%) --
+  Non-Tor    train=59.92  val=60.07  test=59.68
+  NonVPN     train=19.83  val=19.75  test=20.64
+  VPN        train=19.19  val=19.17  test=19.06
+  Tor        train= 1.06  val= 1.01  test= 0.61
+
+==============================================================================
+9. KAYIT
+==============================================================================
+temiz veri : data\clean.parquet  (119,527 x 67)
+train : data\splits\train.parquet  (85,375 x 67)
+val   : data\splits\val.parquet  (17,076 x 67)
+test  : data\splits\test.parquet  (17,076 x 67)
+ozellik listesi: results/features.txt (62 adet)

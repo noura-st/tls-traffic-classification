@@ -1,0 +1,31 @@
+# Veri (telif: UNB CIC, repoya girmez)
+data/
+*.csv
+!requirements.txt
+
+# Sanal ortam
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Modeller (buyuk ikili dosyalar)
+results/*.joblib
+results/*.pt
+results/*.pth
+results/*.pkl
+
+# Gecici
+results/*_run.log
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp

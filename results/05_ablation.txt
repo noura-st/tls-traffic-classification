@@ -1,0 +1,71 @@
+
+==============================================================================
+A. PORT ABLATION (Dst Port dahil / haric)
+==============================================================================
+Soru: model port numarasini ezberliyor mu?
+
+  uygulama   portsuz (62 ozellik)   macro-F1 = 0.7312
+  uygulama   portlu  (63 ozellik)   macro-F1 = 0.7392
+  anonim     portsuz (62 ozellik)   macro-F1 = 0.9557
+  anonim     portlu  (63 ozellik)   macro-F1 = 0.9555
+  trafik     portsuz (62 ozellik)   macro-F1 = 0.9092
+  trafik     portlu  (63 ozellik)   macro-F1 = 0.9112
+
+-- tek basina Dst Port'un ayirt ediciligi (karar agaci) --
+  uygulama   sadece Dst Port -> macro-F1 = 0.3231
+  anonim     sadece Dst Port -> macro-F1 = 0.6482
+
+==============================================================================
+B. TLS ALT KUMESI
+==============================================================================
+Sadece TLS portlarina giden akislar uzerinde degerlendirme.
+Bu alt kume train'de de var; amac 'sifreli akista gorev ne kadar
+zor' sorusunu olcmek, tam genelleme testi degil.
+
+test TLS akis sayisi: 2,078 / 17,076 (12.17 %)
+
+  uygulama   TLS alt kumesi macro-F1 = 0.6613
+      Audio-Streaming    recall=0.6691  f1=0.7589
+      Browsing           recall=0.9609  f1=0.9529
+      Chat               recall=0.8125  f1=0.8571
+      Email              recall=0.9008  f1=0.8934
+      File-Transfer      recall=0.7054  f1=0.6341
+      P2P                recall=0.5385  f1=0.3590
+      VOIP               recall=0.0000  f1=0.0000
+      Video-Streaming    recall=0.8731  f1=0.8350
+      TLS test sinif dagilimi: Audio-Streaming=414, Browsing=768, Chat=96, Email=121, File-Transfer=129, P2P=13, VOIP=1, Video-Streaming=536
+  anonim     TLS alt kumesi macro-F1 = 0.9622
+      0                  recall=0.9773  f1=0.9833
+      1                  recall=0.9621  f1=0.9412
+      TLS test sinif dagilimi: 0=1629, 1=449
+
+==============================================================================
+C. OZELLIK GRUBU ABLATION
+==============================================================================
+Her grup tek basina ne kadar ayirt edici?
+
+  hacim        (13 ozellik)  macro-F1 = 0.6498
+  zamanlama    (18 ozellik)  macro-F1 = 0.6639
+  boyut        (14 ozellik)  macro-F1 = 0.5339
+  bayrak       ( 6 ozellik)  macro-F1 = 0.3025
+  pencere      (11 ozellik)  macro-F1 = 0.6192
+
+-- tum ozelliklerle egitilen RF'de en onemli 15 ozellik --
+  Idle Max                         0.0621
+  Idle Min                         0.0493
+  Idle Mean                        0.0447
+  Flow IAT Max                     0.0437
+  Flow IAT Min                     0.0429
+  Flow Duration                    0.0399
+  Fwd Packets/s                    0.0393
+  Flow IAT Mean                    0.0385
+  Flow Packets/s                   0.0370
+  FWD Init Win Bytes               0.0329
+  Flow Bytes/s                     0.0324
+  Bwd Packets/s                    0.0265
+  Fwd IAT Max                      0.0254
+  Bwd Init Win Bytes               0.0224
+  Fwd IAT Min                      0.0215
+  figures/05_feature_importance.png
+  figures/05_group_ablation.png
+  figures/05_port_ablation.png

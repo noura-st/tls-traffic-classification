@@ -1,0 +1,49 @@
+==============================================================================
+1. REFERANS: RF ve CNN (uygulama gorevi)
+==============================================================================
+Random Forest : 0.7312
+1D-CNN        : 0.5889  (val 0.5889)
+
+==============================================================================
+2. SIRA TESTI: ozellik sirasi onemli mi?
+==============================================================================
+CNN 'komsu ozellikler' arasinda ortak desen arar. Ozelliklerin
+sirasi anlamsizsa, sirayi karistirmak sonucu DEGISTIRMEMELIDIR.
+Degisiyorsa model siraya bagli demektir; bu bir zayifliktir.
+
+  RF   - normal sira : 0.7312
+  RF   - karisik sira: 0.7303   fark=-0.0008
+  CNN  - normal sira : 0.5889
+  CNN  - karisik sira: 0.5903   fark=+0.0014
+
+  YORUM: CNN siradan bagimsiz (GlobalAvgPool sayesinde).
+  Yani H1 (sirasiz ozellik) tek basina aciklama degil.
+
+==============================================================================
+3. SINIF BAZLI KARSILASTIRMA
+==============================================================================
+  sinif                 RF F1   CNN F1     fark   test n
+  Audio-Streaming      0.8541   0.7508  -0.1033    2,904
+  Browsing             0.9021   0.8308  -0.0712    4,673
+  Chat                 0.6828   0.4959  -0.1869    1,660
+  Email                0.5451   0.3055  -0.2396      876
+  File-Transfer        0.7853   0.6306  -0.1547    1,596
+  P2P                  0.9465   0.9197  -0.0268    3,466
+  VOIP                 0.4360   0.3426  -0.0934      510
+  Video-Streaming      0.6977   0.4354  -0.2623    1,391
+
+  CNN en cok 'Video-Streaming' sinifinda kaybediyor (-0.2623); bu sinifin test ornegi 1,391.
+  figures/07_class_f1_rf_vs_cnn.png
+
+==============================================================================
+4. CNN KAPASITE / EGITIM TARAMASI
+==============================================================================
+Daha uzun egitim ve farkli ogrenme orani CNN'i kurtariyor mu?
+
+  epochs=25  lr=0.001   -> val macro-F1=0.5964 (623s)
+  epochs=25  lr=0.0005  -> val macro-F1=0.5916 (565s)
+  epochs=40  lr=0.001   -> val macro-F1=0.6135 (872s)
+
+YORUM: CNN'in tavani RF'nin altinda kaliyorsa sorun hiperparametre
+degil, temsil bicimi. 62 seyrek/tablo ozellik icin agac tabanli
+modeller dogal olarak daha uygun.
