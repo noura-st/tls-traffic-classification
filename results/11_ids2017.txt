@@ -1,0 +1,193 @@
+
+==============================================================================
+1. VERI YUKLEME
+==============================================================================
+okundu: 2,827,677 satir x 84 sutun
+kolon ornekleri: ['flow_id', 'source_ip', 'source_port', 'destination_ip', 'destination_port', 'protocol', 'Timestamp', 'Flow Duration', 'Total Fwd Packets', 'Total Backward Packets']
+
+==============================================================================
+2. ETIKET NORMALIZASYONU
+==============================================================================
+ham etiketler:
+  BENIGN                          2,271,122
+  DoS Hulk                          230,123
+  PortScan                          158,804
+  DDoS                              128,025
+  DoS GoldenEye                      10,293
+  FTP-Patator                         7,935
+  SSH-Patator                         5,897
+  DoS slowloris                       5,796
+  DoS Slowhttptest                    5,499
+  Bot                                 1,956
+  Web Attack – Brute Force            1,507
+  Web Attack – XSS                      652
+  Infiltration                           36
+  Web Attack – Sql Injection             21
+  Heartbleed                             11
+
+aileler:
+  BENIGN           2,271,122  (%80.32)
+  DoS                251,722  (% 8.90)
+  PortScan           158,804  (% 5.62)
+  DDoS               128,025  (% 4.53)
+  BruteForce          13,832  (% 0.49)
+  WebAttack            2,180  (% 0.08)
+  Botnet               1,956  (% 0.07)
+  Infiltration            36  (% 0.00)
+
+==============================================================================
+3. TEMIZLIK
+==============================================================================
+kimlik/zaman sutunlari cikariliyor: ['flow_id', 'source_ip', 'destination_ip', 'Timestamp', 'source_port']
+aday ozellik: 78
+destination_port ana deneyden cikarildi (ablation'da gosterilecek)
+metin sutunlari: ['protocol']
+  protocol: ['other', 'tcp', 'udp'] -> 0..2
+sonsuz deger: 0 -> NaN
+eksik deger iceren satir: 0 -> atilacak
+sabit sutun: 8 -> atilacak
+birebir kopya: 594,378 -> atildi (2,827,677 -> 2,233,299)
+
+temiz: 2,233,299 satir x 69 ozellik
+-- y_attack --
+   0                1,896,975  (%84.94)
+   1                  336,324  (%15.06)
+-- family --
+   BENIGN           1,896,975  (%84.94)
+   DoS                193,718  (% 8.67)
+   DDoS               128,011  (% 5.73)
+   BruteForce           9,150  (% 0.41)
+   WebAttack            2,143  (% 0.10)
+   PortScan             1,850  (% 0.08)
+   Botnet               1,416  (% 0.06)
+   Infiltration            36  (% 0.00)
+
+==============================================================================
+4. ORNEKLEME
+==============================================================================
+  BENIGN           1,896,975 ->  40,000
+  Botnet               1,416 ->   1,416
+  BruteForce           9,150 ->   9,150
+  DDoS               128,011 ->  40,000
+  DoS                193,718 ->  40,000
+  Infiltration            36 ->      36
+  PortScan             1,850 ->   1,850
+  WebAttack            2,143 ->   2,143
+
+orneklenmis: 134,595
+
+==============================================================================
+5. ON ISLEME VE BOLME
+==============================================================================
+train 94,216  val 20,189  test 20,190
+egitim matrisi: (94216, 69)
+
+==============================================================================
+GOREV: ids_ikili
+==============================================================================
+siniflar (2): ['0', '1']
+egitim dagilimi: 0=28,000, 1=66,216
+[LR] 3s
+[RF] 5s
+  [ids_ikili] ep  1 valF1=0.8824 (28s) *
+  [ids_ikili] ep  2 valF1=0.9675 (31s) *
+  [ids_ikili] ep  3 valF1=0.9653 (30s)
+  [ids_ikili] ep  4 valF1=0.9812 (28s) *
+  [ids_ikili] ep  5 valF1=0.9774 (28s)
+  [ids_ikili] ep  6 valF1=0.9700 (29s)
+  [ids_ikili] ep  7 valF1=0.9853 (28s) *
+  [ids_ikili] ep  8 valF1=0.9607 (30s)
+  [ids_ikili] ep  9 valF1=0.9861 (28s) *
+  [ids_ikili] ep 10 valF1=0.9809 (29s)
+  [ids_ikili] ep 11 valF1=0.9541 (28s)
+  [ids_ikili] ep 12 valF1=0.9791 (29s)
+  [ids_ikili] ep 13 valF1=0.9845 (31s)
+  [ids_ikili] ep 14 valF1=0.9858 (28s)
+  [ids_ikili] erken durdurma
+
+-- LogisticRegression --
+   acc=0.9597 bal=0.9584 F1=0.9524 MCC=0.9053
+     0               recall=0.9550  f1=0.9338
+     1               recall=0.9617  f1=0.9711
+
+-- RandomForest --
+   acc=0.9956 bal=0.9964 F1=0.9948 MCC=0.9896
+     0               recall=0.9983  f1=0.9927
+     1               recall=0.9945  f1=0.9969
+
+-- 1D-CNN --
+   acc=0.9878 bal=0.9866 F1=0.9854 MCC=0.9708
+     0               recall=0.9837  f1=0.9795
+     1               recall=0.9895  f1=0.9913
+
+==============================================================================
+GOREV: ids_aile
+==============================================================================
+siniflar (8): ['BENIGN', 'Botnet', 'BruteForce', 'DDoS', 'DoS', 'Infiltration', 'PortScan', 'WebAttack']
+egitim dagilimi: BENIGN=28,000, Botnet=991, BruteForce=6,405, DDoS=28,000, DoS=28,000, Infiltration=25, PortScan=1,295, WebAttack=1,500
+[LR] 9s
+[RF] 6s
+  [ids_aile] ep  1 valF1=0.6388 (28s) *
+  [ids_aile] ep  2 valF1=0.6973 (29s) *
+  [ids_aile] ep  3 valF1=0.7057 (28s) *
+  [ids_aile] ep  4 valF1=0.7284 (30s) *
+  [ids_aile] ep  5 valF1=0.7125 (29s)
+  [ids_aile] ep  6 valF1=0.7224 (29s)
+  [ids_aile] ep  7 valF1=0.7310 (28s) *
+  [ids_aile] ep  8 valF1=0.7605 (29s) *
+  [ids_aile] ep  9 valF1=0.7981 (31s) *
+  [ids_aile] ep 10 valF1=0.7489 (29s)
+  [ids_aile] ep 11 valF1=0.7831 (30s)
+  [ids_aile] ep 12 valF1=0.8041 (30s) *
+  [ids_aile] ep 13 valF1=0.7612 (31s)
+  [ids_aile] ep 14 valF1=0.7848 (29s)
+  [ids_aile] ep 15 valF1=0.7698 (28s)
+  [ids_aile] ep 16 valF1=0.6657 (31s)
+  [ids_aile] ep 17 valF1=0.8049 (27s) *
+  [ids_aile] ep 18 valF1=0.7754 (28s)
+  [ids_aile] ep 19 valF1=0.7546 (29s)
+  [ids_aile] ep 20 valF1=0.7736 (29s)
+
+-- LogisticRegression --
+   acc=0.9485 bal=0.9717 F1=0.7685 MCC=0.9313
+     BENIGN          recall=0.8767  f1=0.9265
+     Botnet          recall=0.9953  f1=0.6741
+     BruteForce      recall=0.9745  f1=0.9533
+     DDoS            recall=0.9990  f1=0.9981
+     DoS             recall=0.9585  f1=0.9659
+     Infiltration    recall=1.0000  f1=0.1613
+     PortScan        recall=0.9820  f1=0.7429
+     WebAttack       recall=0.9876  f1=0.7260
+
+-- RandomForest --
+   acc=0.9947 bal=0.9415 F1=0.9490 MCC=0.9928
+     BENIGN          recall=0.9890  f1=0.9920
+     Botnet          recall=0.9858  f1=0.8894
+     BruteForce      recall=0.9978  f1=0.9982
+     DDoS            recall=0.9988  f1=0.9994
+     DoS             recall=0.9977  f1=0.9976
+     Infiltration    recall=0.6000  f1=0.7500
+     PortScan        recall=0.9784  f1=0.9837
+     WebAttack       recall=0.9845  f1=0.9814
+
+-- 1D-CNN --
+   acc=0.9579 bal=0.9269 F1=0.7876 MCC=0.9434
+     BENIGN          recall=0.9128  f1=0.9382
+     Botnet          recall=0.9953  f1=0.7701
+     BruteForce      recall=0.9716  f1=0.9748
+     DDoS            recall=0.9987  f1=0.9987
+     DoS             recall=0.9545  f1=0.9735
+     Infiltration    recall=0.6000  f1=0.1364
+     PortScan        recall=0.9856  f1=0.8392
+     WebAttack       recall=0.9969  f1=0.6701
+
+==============================================================================
+OZET
+==============================================================================
+  LogisticRegression   ids_ikili    acc=0.9597 bal=0.9584 F1=0.9524 MCC=0.9053
+  RandomForest         ids_ikili    acc=0.9956 bal=0.9964 F1=0.9948 MCC=0.9896
+  1D-CNN               ids_ikili    acc=0.9878 bal=0.9866 F1=0.9854 MCC=0.9708
+  LogisticRegression   ids_aile     acc=0.9485 bal=0.9717 F1=0.7685 MCC=0.9313
+  RandomForest         ids_aile     acc=0.9947 bal=0.9415 F1=0.9490 MCC=0.9928
+  1D-CNN               ids_aile     acc=0.9579 bal=0.9269 F1=0.7876 MCC=0.9434
+figures/11_ids2017_summary.png

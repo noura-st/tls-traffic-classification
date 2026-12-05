@@ -1,0 +1,58 @@
+onnx          : 1.23.2
+onnxruntime   : 1.32.0
+torch         : 2.15.0+cpu
+
+==============================================================================
+GOREV: anonim (y_anon)
+==============================================================================
+[anonim] PyTorch modeli yuklendi: cnn_anonim_tor_vpn.pt
+[anonim] egitimde en iyi epoch: 27
+[anonim] ONNX yazildi ve dogrulandi: cnn_anonim.onnx (20 KB)
+[anonim] sayisal dogrulama: max fark=5.25e-06, sinif uyumu=100.00 %
+[anonim] macro-F1 (tam test): PyTorch=0.9198 ONNX=0.9198
+[anonim] gecikme (ms, medyan):
+        torch_b1       medyan=   0.861  p95=   2.104
+        torch_b256     medyan=  27.572  p95=  32.802
+        onnx_b1        medyan=   0.260  p95=   0.290
+        onnx_b256      medyan=  29.861  p95=  35.594
+[anonim] int8 nicemleme: 91 KB, F1=0.8964 (ornek uzerinde), PyTorch uyumu=99.3 %, tek ornek medyan=0.239 ms
+
+==============================================================================
+GOREV: trafik (y_traffic)
+==============================================================================
+[trafik] PyTorch modeli yuklendi: cnn_trafik_turu.pt
+[trafik] egitimde en iyi epoch: 15
+[trafik] ONNX yazildi ve dogrulandi: cnn_trafik.onnx (20 KB)
+[trafik] sayisal dogrulama: max fark=7.15e-06, sinif uyumu=100.00 %
+[trafik] macro-F1 (tam test): PyTorch=0.7777 ONNX=0.7777
+[trafik] gecikme (ms, medyan):
+        torch_b1       medyan=   0.621  p95=   0.868
+        torch_b256     medyan=  28.566  p95=  34.313
+        onnx_b1        medyan=   0.234  p95=   0.305
+        onnx_b256      medyan=  33.560  p95=  56.034
+[trafik] int8 nicemleme: 91 KB, F1=0.8092 (ornek uzerinde), PyTorch uyumu=99.0 %, tek ornek medyan=0.536 ms
+
+==============================================================================
+GOREV: uygulama (y_app)
+==============================================================================
+[uygulama] PyTorch modeli yuklendi: cnn_uygulama.pt
+[uygulama] egitimde en iyi epoch: 40
+[uygulama] ONNX yazildi ve dogrulandi: cnn_uygulama.onnx (20 KB)
+[uygulama] sayisal dogrulama: max fark=1.05e-05, sinif uyumu=100.00 %
+[uygulama] macro-F1 (tam test): PyTorch=0.6192 ONNX=0.6192
+[uygulama] gecikme (ms, medyan):
+        torch_b1       medyan=   1.199  p95=   1.738
+        torch_b256     medyan=  65.378  p95=  69.547
+        onnx_b1        medyan=   0.404  p95=   0.466
+        onnx_b256      medyan=  35.564  p95=  60.340
+[uygulama] int8 nicemleme: 92 KB, F1=0.5712 (ornek uzerinde), PyTorch uyumu=89.4 %, tek ornek medyan=0.235 ms
+
+==============================================================================
+OZET
+==============================================================================
+anonim     boyut .pt=304 KB onnx=20 KB int8=91 KB | F1 torch=0.9198 onnx=0.9198 int8=0.8964 | b1 torch=0.86 ms onnx=0.26 ms
+trafik     boyut .pt=305 KB onnx=20 KB int8=91 KB | F1 torch=0.7777 onnx=0.7777 int8=0.8092 | b1 torch=0.62 ms onnx=0.23 ms
+uygulama   boyut .pt=307 KB onnx=20 KB int8=92 KB | F1 torch=0.6192 onnx=0.6192 int8=0.5712 | b1 torch=1.20 ms onnx=0.40 ms
+
+ONNX / PyTorch hiz orani (tek ornek): anonim=3.31x, trafik=2.65x, uygulama=2.97x
+figures/10_onnx_comparison.png

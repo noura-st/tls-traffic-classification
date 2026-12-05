@@ -1,0 +1,41 @@
+# Veri (telif: UNB CIC, repoya girmez)
+data/
+*.csv
+!requirements.txt
+
+# Sanal ortam
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Modeller (buyuk ikili dosyalar)
+results/*.joblib
+results/*.pt
+results/*.pth
+results/*.pkl
+
+# Gecici
+results/*_run.log
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Rapor kaynak dosyalari (yalnizca PDF yayinlanir)
+reports/RAPOR.md
+reports/RAPOR.docx
+
+# ONNX ikili modelleri
+results/onnx/
+
+# CIC-IDS2017 ham verisi (352 MB)
+data/ids2017/

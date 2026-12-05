@@ -1,0 +1,174 @@
+
+==============================================================================
+1. VERI YUKLEME
+==============================================================================
+dosya           : data/Darknet.csv
+satir x sutun   : 158,616 x 85
+bellek          : 118.1 MB
+ilk sutunlar    : ['Flow ID', 'Src IP', 'Src Port', 'Dst IP', 'Dst Port', 'Protocol', 'Timestamp']
+son iki sutun   : ['Label', 'Label.1']
+
+sayisal ozellik : 79
+metin ozellik   : 6 -> ['Flow ID', 'Src IP', 'Dst IP', 'Timestamp', 'Label', 'Label.1']
+
+==============================================================================
+2. ETIKET DAGILIMI
+==============================================================================
+-- 1. katman: trafik turu (Label) --
+  Non-Tor    110,442  (69.63 %)
+  NonVPN      23,863  (15.04 %)
+  VPN         22,919  (14.45 %)
+  Tor          1,392  ( 0.88 %)
+
+-- 2. katman: uygulama (Label.1), HAM --
+  P2P                 48,520  (30.59 %)
+  Browsing            46,457  (29.29 %)
+  Audio-Streaming     19,830  (12.50 %)
+  Chat                11,629  ( 7.33 %)
+  File-Transfer       11,098  ( 7.00 %)
+  Video-Streaming      9,486  ( 5.98 %)
+  Email                6,145  ( 3.87 %)
+  VOIP                 3,566  ( 2.25 %)
+  AUDIO-STREAMING      1,520  ( 0.96 %)
+  Video-streaming        281  ( 0.18 %)
+  File-transfer           84  ( 0.05 %)
+
+-- 2. katman: uygulama, NORMALIZE (8 sinif) --
+  P2P                 48,520  (30.59 %)
+  Browsing            46,457  (29.29 %)
+  Audio-Streaming     21,350  (13.46 %)
+  Chat                11,629  ( 7.33 %)
+  File-Transfer       11,182  ( 7.05 %)
+  Video-Streaming      9,767  ( 6.16 %)
+  Email                6,145  ( 3.87 %)
+  VOIP                 3,566  ( 2.25 %)
+
+normalize sonrasi sinif sayisi: 8
+en kalabalik / en seyrek oran : 13.6 : 1
+
+==============================================================================
+3. EKSIK VE SONSUZ DEGER
+==============================================================================
+  Flow Bytes/s                            48 eksik  ( 0.03 %)
+
+-- sonsuz (inf) deger tasiyan sutunlar --
+  Flow Packets/s                          50 inf  ( 0.03 %)
+  Flow Bytes/s                             2 inf  ( 0.00 %)
+
+==============================================================================
+4. SABIT (TEK DEGERLI) SUTUNLAR
+==============================================================================
+sabit sutun sayisi: 15
+  Bwd PSH Flags                       deger=np.int64(0)
+  Fwd URG Flags                       deger=np.int64(0)
+  Bwd URG Flags                       deger=np.int64(0)
+  URG Flag Count                      deger=np.int64(0)
+  CWE Flag Count                      deger=np.int64(0)
+  ECE Flag Count                      deger=np.int64(0)
+  Fwd Bytes/Bulk Avg                  deger=np.int64(0)
+  Fwd Packet/Bulk Avg                 deger=np.int64(0)
+  Fwd Bulk Rate Avg                   deger=np.int64(0)
+  Bwd Bytes/Bulk Avg                  deger=np.int64(0)
+  Subflow Bwd Packets                 deger=np.int64(0)
+  Active Mean                         deger=np.int64(0)
+  Active Std                          deger=np.int64(0)
+  Active Max                          deger=np.int64(0)
+  Active Min                          deger=np.int64(0)
+
+==============================================================================
+5. BIREBIR KOPYA AKISLAR
+==============================================================================
+Ayni akisin birden fazla satirda tekrarlanmasi, train/test
+ayriminda ayni ornegin iki tarafa da dusmesine yol acar -> sisirilmis skor.
+
+tum sutunlar ayni          : 39,004  (24.59 %)
+Flow ID haric ayni         : 39,004  (24.59 %)
+Flow ID + Timestamp haric  : 39,028  (24.61 %)
+
+==============================================================================
+6. KIMLIK SUTUNLARININ KARDINALITESI (SIZINTI RISKI)
+==============================================================================
+  Flow ID      benzersiz= 79,160  ornek='10.152.152.11-216.58.220.99-57158-443-6'
+  Src IP       benzersiz=  4,026  ornek='10.152.152.11'
+  Src Port     benzersiz= 34,524  ornek=np.int64(57158)
+  Dst IP       benzersiz=  7,553  ornek='216.58.220.99'
+  Dst Port     benzersiz= 13,346  ornek=np.int64(443)
+  Protocol     benzersiz=      3  ornek=np.int64(6)
+  Timestamp    benzersiz= 34,836  ornek='24/07/2015 04:09:48 PM'
+
+Yorum: Src IP 10.152.152.11 tek basina trafigin buyuk kismini
+olusturuyorsa, model 'IP -> sinif' ezberi yapar. Bu yuzden IP,
+Flow ID, Timestamp ve efemeral Src Port ana deneyden cikarilacak.
+
+==============================================================================
+7. PROTOKOL VE PORTLAR
+==============================================================================
+-- Protocol (IANA numarasi) --
+  0   HOPOPT/other     824  ( 0.52 %)
+  6   TCP           96,482  (60.83 %)
+  17  UDP           61,310  (38.65 %)
+
+-- en sik 20 hedef port --
+  53      34,855  (21.97 %)
+  80      20,081  (12.66 %)
+  443     16,988  (10.71 %)
+  5355     9,883  ( 6.23 %)
+  51413    6,308  ( 3.98 %)
+  9100     2,442  ( 1.54 %)
+  6881     1,483  ( 0.93 %)
+  0          824  ( 0.52 %)
+  137        712  ( 0.45 %)
+  465        643  ( 0.41 %)
+  17500      634  ( 0.40 %)
+  5228       545  ( 0.34 %)
+  8999       468  ( 0.30 %)
+  3478       442  ( 0.28 %)
+  56999      344  ( 0.22 %)
+  35875      323  ( 0.20 %)
+  1900       312  ( 0.20 %)
+  61009      294  ( 0.19 %)
+  45682      288  ( 0.18 %)
+  138        265  ( 0.17 %)
+
+==============================================================================
+8. TLS PORTLARI
+==============================================================================
+TLS port seti: [443, 465, 563, 636, 853, 989, 990, 992, 993, 994, 995, 8443, 9001, 9030]
+TLS portuna giden akis: 17,880 / 158,616  (11.27 %)
+
+-- TLS akislarinin uygulama dagilimi --
+  Browsing             7,979  (44.63 %)
+  Video-Streaming      3,940  (22.04 %)
+  Audio-Streaming      2,836  (15.86 %)
+  File-Transfer        1,085  ( 6.07 %)
+  Chat                   937  ( 5.24 %)
+  Email                  842  ( 4.71 %)
+  VOIP                   155  ( 0.87 %)
+  P2P                    106  ( 0.59 %)
+
+-- TLS akislarinin trafik turu dagilimi --
+  Non-Tor     11,707  (65.48 %)
+  VPN          2,722  (15.22 %)
+  NonVPN       2,648  (14.81 %)
+  Tor            803  ( 4.49 %)
+
+TLS olmayan akis: 140,736  (88.73 %)
+
+==============================================================================
+9. ONE CIKAN SAYISAL OZELLIKLER (describe)
+==============================================================================
+  Flow Duration        mean=   20645688.92  median=   416922.00  max=    119999999.00
+  Total Fwd Packet     mean=        139.58  median=        2.00  max=       238161.00
+  Total Bwd packets    mean=        142.04  median=        1.00  max=       470862.00
+  Flow Bytes/s         mean=           inf  median=       70.32  max=             inf
+  Flow Packets/s       mean=           inf  median=        7.64  max=             inf
+  Average Packet Size  mean=        107.93  median=       36.09  max=         6647.19
+  Packet Length Mean   mean=         94.29  median=       30.00  max=         6647.07
+  Down/Up Ratio        mean=          0.62  median=        1.00  max=         4266.00
+
+==============================================================================
+10. GRAFIKLER
+==============================================================================
+  figures/01_label_distribution.png
+  figures/01_top_ports.png
+  figures/01_duration_by_app.png

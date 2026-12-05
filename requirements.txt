@@ -1,0 +1,14 @@
+numpy>=2.0
+pandas>=2.2
+pyarrow>=17.0
+scikit-learn>=1.5
+matplotlib>=3.9
+seaborn>=0.13
+torch>=2.4
+jupyter>=1.0
+ipykernel>=6.29
+tqdm>=4.66
+
+onnx>=1.17
+onnxruntime>=1.20
+onnxscript>=0.2
