@@ -158,7 +158,6 @@ def train_cnn(xtr, ytr, xva, yva, n_classes: int, tag: str):
         batch_size=BATCH, shuffle=True, drop_last=True,
     )
     xva_t = torch.from_numpy(xva).to(device)
-    yva_t = torch.from_numpy(yva).long()
 
     best_f1, best_state, best_epoch, bad = -1.0, None, 0, 0
     history = []

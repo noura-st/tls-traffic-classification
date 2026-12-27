@@ -22,8 +22,6 @@ Neden Flow ID bazli bolme?
 from __future__ import annotations
 
 import sys
-from collections import Counter
-
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold

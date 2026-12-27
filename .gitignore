@@ -1,6 +1,7 @@
 # Veri (telif: UNB CIC, repoya girmez)
 data/
 *.csv
+!results/*.csv
 !requirements.txt
 
 # Sanal ortam

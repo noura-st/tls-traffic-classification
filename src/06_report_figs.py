@@ -131,7 +131,7 @@ def main() -> None:
         )
     out = RESULTS_DIR / "06_table.md"
     out.write_text("\n".join(lines), encoding="utf-8")
-    print(f"results/06_table.md")
+    print("results/06_table.md")
 
     print()
     print("\n".join(lines))

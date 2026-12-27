@@ -18,7 +18,6 @@ Cikti: results/07_diagnosis.txt
 
 from __future__ import annotations
 
-import json
 import sys
 import time
 import warnings
@@ -82,7 +81,6 @@ def run_cnn(xtr, ytr, xva, yva, n_classes, epochs=25, lr=1e-3, seed=SEED):
         TensorDataset(torch.from_numpy(xtr), torch.from_numpy(ytr).long()),
         batch_size=256, shuffle=True, drop_last=True)
     xva_t = torch.from_numpy(xva)
-    yva_t = torch.from_numpy(yva).long()
 
     best_f1, best_state = -1, None
     for ep in range(1, epochs + 1):

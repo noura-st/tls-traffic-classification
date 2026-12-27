@@ -31,7 +31,6 @@ from common import (
     RESULTS_DIR,
     TLS_PORTS,
     TRAFFIC_COL,
-    human_int,
     load_raw,
     normalize_app,
 )
@@ -62,7 +61,7 @@ def main() -> None:
     # ---------------------------------------------------------- yukleme
     section("1. VERI YUKLEME")
     df = load_raw()
-    say(f"dosya           : data/Darknet.csv")
+    say("dosya           : data/Darknet.csv")
     say(f"satir x sutun   : {df.shape[0]:,} x {df.shape[1]}")
     say(f"bellek          : {df.memory_usage(deep=True).sum() / 1024**2:.1f} MB")
     say(f"ilk sutunlar    : {list(df.columns[:7])}")

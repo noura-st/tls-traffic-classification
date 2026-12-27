@@ -9,8 +9,6 @@ from __future__ import annotations
 
 import sys
 
-import pandas as pd
-
 from common import APP_COL, TRAFFIC_COL, load_raw, normalize_app
 
 

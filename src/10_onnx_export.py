@@ -18,11 +18,9 @@ Cikti: results/10_onnx.txt, results/10_onnx.csv, figures/10_*.png
 
 from __future__ import annotations
 
-import json
 import sys
 import time
 import warnings
-from pathlib import Path
 
 import matplotlib
 
@@ -148,29 +146,26 @@ def main() -> None:
     scaler = RobustScaler().fit(x_raw)
 
     TASKS = [
-        ("y_anon", "anonim"),
-        ("y_traffic", "trafik"),
-        ("y_app", "uygulama"),
+        ("y_anon", "anonim", "anonim_tor_vpn"),
+        ("y_traffic", "trafik", "trafik_turu"),
+        ("y_app", "uygulama", "uygulama"),
     ]
 
     rows = []
     latency_plot = {}
 
-    for target, tag in TASKS:
+    for target, tag, ckpt_tag in TASKS:
         section(f"GOREV: {tag} ({target})")
         classes = sorted(tr[target].unique())
-        labels = [str(c) for c in classes]
         n_cls = len(classes)
 
         # veri
-        xtr_raw = signed_log(tr[feature_cols].to_numpy(np.float64))
         xte_raw = signed_log(te[feature_cols].to_numpy(np.float64))
-        xtr = scaler.transform(xtr_raw).astype(np.float32)
         xte = scaler.transform(xte_raw).astype(np.float32)
         _, yte = build_xy(te, feature_cols, target, classes)
 
         # ---------------------------------------------------------- 1. yukle
-        ckpt_path = RESULTS_DIR / f"cnn_{ {'anonim':'anonim_tor_vpn','trafik':'trafik_turu','uygulama':'uygulama'}[tag] }.pt"
+        ckpt_path = RESULTS_DIR / f"cnn_{ckpt_tag}.pt"
         ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
         model = CNN1D(len(feature_cols), n_cls)
         model.load_state_dict(ckpt["state_dict"])
@@ -260,7 +255,7 @@ def main() -> None:
         rows.append({
             "gorev": tag,
             "sinif": n_cls,
-            "torch_kb": (RESULTS_DIR / f"cnn_{ {'anonim':'anonim_tor_vpn','trafik':'trafik_turu','uygulama':'uygulama'}[tag] }.pt").stat().st_size / 1024,
+            "torch_kb": ckpt_path.stat().st_size / 1024,
             "onnx_kb": onnx_path.stat().st_size / 1024,
             "int8_kb": q_size,
             "max_fark": max_diff,

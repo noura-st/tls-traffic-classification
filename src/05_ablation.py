@@ -34,7 +34,6 @@ from __future__ import annotations
 import sys
 import warnings
 
-import joblib
 import matplotlib
 
 matplotlib.use("Agg")
@@ -207,7 +206,7 @@ def main() -> None:
                 say(f"      {key:<18} recall={rep[key]['recall']:.4f}  "
                     f"f1={rep[key]['f1-score']:.4f}")
 
-        say(f"      TLS test sinif dagilimi: "
+        say("      TLS test sinif dagilimi: "
             + ", ".join(f"{c}={int((y_tls == i).sum())}" for i, c in enumerate(classes)))
 
     # ================================================================ C

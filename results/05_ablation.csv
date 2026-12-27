@@ -1,0 +1,9 @@
+deney,gorev,kosul,macro_f1
+port_ablation,uygulama,portsuz (62 ozellik),0.7311902588852124
+port_ablation,uygulama,portlu  (63 ozellik),0.7391519925487738
+port_ablation,anonim,portsuz (62 ozellik),0.9557220711994334
+port_ablation,anonim,portlu  (63 ozellik),0.9554691866737022
+port_ablation,trafik,portsuz (62 ozellik),0.9092365356872323
+port_ablation,trafik,portlu  (63 ozellik),0.9111600092949479
+tls_subset,uygulama,sadece TLS,0.6613064861465423
+tls_subset,anonim,sadece TLS,0.9622497547505722

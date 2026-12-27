@@ -31,11 +31,9 @@ Degerlendirme
 from __future__ import annotations
 
 import json
-import re
 import sys
 import time
 import warnings
-from pathlib import Path
 
 import matplotlib
 
@@ -54,7 +52,6 @@ from sklearn.metrics import (
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import RobustScaler
 from sklearn.utils.class_weight import compute_class_weight
-from torch.utils.data import DataLoader, TensorDataset
 
 from common import DATA_DIR, FIG_DIR, RESULTS_DIR
 
@@ -172,7 +169,9 @@ def train_cnn(xtr, ytr, xva, yva, n_cls, tag):
         f1 = f1_score(yva, pr, average="macro", zero_division=0)
         mark = ""
         if f1 > best:
-            best, best_state, bad, mark = f1, {k: v.clone() for k, v in model.state_dict().items()}, 0, " *"
+            best = f1
+            best_state = {k: v.clone() for k, v in model.state_dict().items()}
+            bad, mark = 0, " *"
         else:
             bad += 1
         say(f"  [{tag}] ep {ep:>2} valF1={f1:.4f} ({time.time()-t0:.0f}s){mark}")
@@ -311,8 +310,7 @@ def main() -> None:
     say(f"kimlik/zaman sutunlari cikariliyor: {present}")
     df = df.drop(columns=present)
 
-    drop_for_feat = ["answer" if False else c for c in
-                     ["attack_label", "family", "y_attack"]]
+    drop_for_feat = ["attack_label", "family", "y_attack"]
     feat_cols = [c for c in df.columns if c not in drop_for_feat]
     say(f"aday ozellik: {len(feat_cols)}")
 
@@ -320,7 +318,7 @@ def main() -> None:
     port_col = "destination_port" if "destination_port" in feat_cols else None
     if port_col:
         feat_cols.remove(port_col)
-        say(f"destination_port ana deneyden cikarildi (ablation'da gosterilecek)")
+        say("destination_port ana deneyden cikarildi (ablation'da gosterilecek)")
 
     # sayisal olmayan sutunlari ayir
     obj_cols = [c for c in feat_cols if df[c].dtype == object or
@@ -384,7 +382,7 @@ def main() -> None:
     df = df.iloc[keep_pos].reset_index(drop=True)
     num = num.iloc[keep_pos].reset_index(drop=True)
     idx = np.arange(len(df))
-    say(f"")
+    say("")
     say(f"orneklenmis: {len(df):,}")
     assert len(df) == len(num), "df ve num hizasi bozuk"
     assert (df["family"].value_counts().max() <= CAP), "ornekleme siniri asildi"
